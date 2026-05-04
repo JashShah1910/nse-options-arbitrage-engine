@@ -1,0 +1,91 @@
+mode: paper
+feed:
+  provider: csv
+  csv_path: sample_snapshot.csv
+  indices: []
+  equities: []
+  instrument_master_path: data/nse_reference/fo_instrument_master.csv
+  poll_seconds: 5
+  request_timeout_seconds: 10
+  persistence_dir: runtime
+  history_path: runtime/underlying_history.csv
+  historical_dir: historical_data
+  daily_start_dir: data/nonexistent_daily_start
+  enrichment_dir: historical_data
+strategies:
+  enabled:
+    - parity
+    - butterfly
+  selection:
+    min_leg_oi: 250
+    min_leg_volume: 25
+    max_avg_spread_pct: 0.25
+    max_moneyness_pct: 0.12
+    max_signals_per_symbol: 2
+    max_signals_per_strategy: 2
+    max_total_signals: 4
+  parity:
+    min_edge_rupees: 8.0
+  butterfly:
+    min_convexity_edge: 6.0
+  condor:
+    min_edge_rupees: 6.0
+  calendar:
+    min_iv_gap: 5.0
+    min_days_gap: 7
+  volatility:
+    min_iv_realized_gap: 6.0
+  dispersion:
+    index_symbol: BANKNIFTY
+    min_iv_gap: 4.0
+    components: []
+  index_vs_stock:
+    min_edge_rupees: 20.0
+    expiry: ""
+    futures_prices: {}
+    baskets: []
+  carry:
+    min_edge_rupees: 999999.0
+    risk_free_rate: 0.065
+    futures_prices: {}
+    dividend_yields: {}
+  stat_arb:
+    min_zscore: 2.0
+    pairs: []
+risk:
+  stop_after_n_losses: 2
+  max_daily_loss: 5000
+  dry_run: true
+  intraday_only: false
+  allow_overnight_positions: true
+  square_off_time: "15:20"
+capital:
+  capital_base: 10000000
+  target_monthly_return: 0.03
+  max_margin_utilization: 0.20
+  max_strategy_allocation: 0.08
+  max_position_allocation: 0.02
+  max_portfolio_drawdown: 0.12
+  max_daily_loss_pct: 0.0075
+  per_trade_risk_pct: 0.001
+  max_notional_per_trade: 200000
+  max_open_positions: 2
+  edge_capture_ratio: 0.35
+  slippage_penalty_bps: 5.0
+  charges:
+    brokerage_per_order: 20.0
+    option_exchange_txn_rate: 0.00035
+    futures_exchange_txn_rate: 0.00002
+    equity_exchange_txn_rate: 0.00003
+    sebi_turnover_rate: 0.000001
+    gst_rate: 0.18
+broker:
+  name: upstox
+  access_token: "REPLACE_ME"
+  base_url: "https://api-hft.upstox.com"
+  product: "D"
+  validity: "DAY"
+model:
+  enabled: false
+  path: "model_intraday_q1_combined.joblib"
+  min_score: 0.0

@@ -1,0 +1,4 @@
+action_date,symbol,action_type,amount,annualized_dividend_yield,notes
+2026-04-02,NIFTY,DIVIDEND,0,0.011,index yield sample
+2026-04-02,BANKNIFTY,DIVIDEND,0,0.009,index yield sample
+2026-04-03,RELIANCE,DIVIDEND,12,0.014,sample cash dividend

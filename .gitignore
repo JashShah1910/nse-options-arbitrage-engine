@@ -1,0 +1,46 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Large generated datasets and artifacts
+historical_data*/
+engine_data*/
+walkforward_intraday*_artifacts/
+walkforward_intraday*_summary.csv
+walkforward_intraday*_compare.csv
+walkforward_intraday*_dynamic_summary.csv
+walkforward_intraday*_research_compare.csv
+walkforward_intraday*_research_soft.csv
+walkforward_intraday_q1_summary.csv
+walkforward_artifacts/
+runtime/
+
+# Keep only lightweight NSE reference files under data/
+data/*
+!data/nse_reference/
+!data/nse_reference/**
+
+# Models and training outputs
+*.joblib
+training_data*.csv
+auto_training_*.csv
+context_training_*.csv
+intraday_exit_optimization*.csv
+
+# Scratch / local test outputs
+historical_data_layout_test*/
+historical_data_test/
+historical_data_optionsarbotrage_test/
+historical_data_optionsarbotrage_threads_test/
+historical_data_optionsarbotrage_parallel_smoke/
+walkforward_intraday_h1_dynamic_artifacts/
+walkforward_intraday_h1_auto_artifacts/
+walkforward_intraday_h1_baseline_compare_artifacts/
+walkforward_intraday_h1_research_compare_artifacts/
+walkforward_intraday_h1_research_soft_artifacts/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

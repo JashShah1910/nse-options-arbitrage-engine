@@ -1,0 +1,107 @@
+mode: paper
+feed:
+  provider: csv
+  csv_path: sample_snapshot.csv
+  indices: []
+  equities: []
+  instrument_master_path: data/nse_reference/fo_instrument_master.csv
+  poll_seconds: 5
+  request_timeout_seconds: 10
+  persistence_dir: runtime
+  history_path: runtime/underlying_history.csv
+  historical_dir: historical_data
+  daily_start_dir: data/daily_start
+strategies:
+  enabled:
+    - parity
+    - calendar
+    - butterfly
+    - volatility
+    - dispersion
+    - basis
+    - stat_arb
+  parity:
+    min_edge_rupees: 3.0
+  calendar:
+    min_iv_gap: 2.0
+    min_days_gap: 5
+  butterfly:
+    min_convexity_edge: 2.0
+  condor:
+    min_edge_rupees: 2.0
+  volatility:
+    min_iv_realized_gap: 4.0
+  dispersion:
+    index_symbol: BANKNIFTY
+    min_iv_gap: 3.0
+    components:
+      - symbol: HDFCBANK
+        weight: 0.5
+      - symbol: ICICIBANK
+        weight: 0.5
+  index_vs_stock:
+    min_edge_rupees: 10.0
+    expiry: 2026-04-30
+    futures_prices:
+      BANKNIFTYAPR26FUT: 50980
+    baskets:
+      - index_symbol: BANKNIFTY
+        future_symbol: BANKNIFTYAPR26FUT
+        future_quantity: 1
+        components:
+          - symbol: HDFCBANK
+            weight: 0.5
+            quantity: 1
+          - symbol: ICICIBANK
+            weight: 0.5
+            quantity: 1
+  carry:
+    min_edge_rupees: 5.0
+    risk_free_rate: 0.065
+    futures_prices:
+      NIFTY: 23055
+      BANKNIFTY: 50920
+    dividend_yields:
+      NIFTY: 0.012
+      BANKNIFTY: 0.010
+  stat_arb:
+    min_zscore: 1.5
+    pairs:
+      - left: RELIANCE
+        right: HDFCBANK
+        mean_spread: 0.0
+        std_spread: 1.2
+risk:
+  stop_after_n_losses: 3
+  max_daily_loss: 5000
+  dry_run: true
+capital:
+  capital_base: 10000000
+  target_monthly_return: 0.03
+  max_margin_utilization: 0.55
+  max_strategy_allocation: 0.18
+  max_position_allocation: 0.06
+  max_portfolio_drawdown: 0.12
+  max_daily_loss_pct: 0.0075
+  per_trade_risk_pct: 0.002
+  max_notional_per_trade: 600000
+  max_open_positions: 8
+  edge_capture_ratio: 0.35
+  slippage_penalty_bps: 4.0
+  charges:
+    brokerage_per_order: 20.0
+    option_exchange_txn_rate: 0.00035
+    futures_exchange_txn_rate: 0.00002
+    equity_exchange_txn_rate: 0.00003
+    sebi_turnover_rate: 0.000001
+    gst_rate: 0.18
+broker:
+  name: upstox
+  access_token: "REPLACE_ME"
+  base_url: "https://api-hft.upstox.com"
+  product: "D"
+  validity: "DAY"
+model:
+  enabled: false
+  path: "model.joblib"
+  min_score: 0.55
